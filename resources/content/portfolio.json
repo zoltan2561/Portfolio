@@ -22,7 +22,7 @@
         },
         "home": {
             "hero_title": "A hardvertől a kódig.",
-            "hero_text": "Szia, Zoli vagyok. Tíz éve dolgozom az IT-ban: gépeket javítottam, felhasználóknak segítettem, rendszereket üzemeltettem, ma pedig főleg szoftvert fejlesztek. Ha valami nem működik, addig nem hagyom, amíg ki nem derül, miért.",
+            "hero_text": "Szia, Zoli vagyok. Tíz éve dolgozom az IT-ban: gépeket javítottam, felhasználóknak segítettem, rendszereket üzemeltettem, ma pedig PHP-val és Laravellel fejlesztek webalkalmazásokat. Ha valami nem működik, addig nem hagyom, amíg ki nem derül, miért.",
             "profile_alt": "Papp Zoltán portréja",
             "actions": {
                 "primary": "Írj nekem",
@@ -606,7 +606,7 @@
         },
         "home": {
             "hero_title": "From hardware to code.",
-            "hero_text": "Hi, I'm Zoli. I've spent ten years in IT: I've fixed machines, helped users, run systems, and these days I mostly build software. When something doesn't work, I don't let it go until I know why.",
+            "hero_text": "Hi, I'm Zoli. I've spent ten years in IT: I've fixed machines, helped users, run systems, and these days I build web applications with PHP and Laravel. When something doesn't work, I don't let it go until I know why.",
             "profile_alt": "Portrait of Papp Zoltán",
             "actions": {
                 "primary": "Write to me",

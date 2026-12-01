@@ -14,6 +14,7 @@
                 <a href="{{ $links['contact'] }}" class="v2-button"><x-portfolio.icon name="mail" />{{ $page['actions']['primary'] }}</a>
                 <a href="{{ $assets['cv'] }}" class="v2-button v2-button-secondary" download><x-portfolio.icon name="download" />{{ $page['actions']['secondary'] }}</a>
             </div>
+            <p><a href="https://szoftlab.hu/?utm_source=pzoli.com&amp;utm_medium=referral&amp;utm_campaign=portfolio">{{ $lang === 'hu' ? 'Céges szoftvert keresel? Nézd meg a SzoftLab megoldásait.' : 'Looking for business software? Explore SzoftLab.' }}</a></p>
             <ul class="pz-facts">
                 @foreach ($page['facts'] as $fact)
                     <li><strong>{{ $fact['value'] }}</strong> {{ $fact['label'] }}</li>

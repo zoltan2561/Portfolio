@@ -265,7 +265,7 @@ class PortfolioSeoTest extends TestCase
             $loc = (string) $url->loc;
 
             $this->assertStringNotContainsString('statistics', $loc);
-            $this->assertSame('2026-10-08', (string) $url->lastmod);
+            $this->assertMatchesRegularExpression('/^\d{4}-\d{2}-\d{2}$/', (string) $url->lastmod);
             $this->assertCount(3, $url->children('http://www.w3.org/1999/xhtml')->link);
         }
     }

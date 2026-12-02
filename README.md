@@ -1,4 +1,4 @@
-# Papp Zoltán · PHP/Laravel fejlesztő
+# Papp Zoltán · Full-stack fejlesztő
 
 2022 óta fejlesztek üzleti alkalmazásokat. Az Oxford One-nál a FotoKlikk WordPressről Laravel 12-re költöztetésén dolgozom. A főállásom mellett a SzoftLabnál éttermi rendelési, időpontfoglalási és szervizügyviteli rendszereket tervezek, fejlesztek és üzemeltetek.
 

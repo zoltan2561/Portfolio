@@ -8,12 +8,12 @@
             "contact": "Kapcsolat"
         },
         "footer": {
-            "line": "PHP/Laravel-fejlesztő, széles IT-háttérrel."
+            "line": "Full-stack fejlesztő, széles IT-háttérrel."
         },
         "meta": {
             "home": {
-                "title": "Papp Zoltán | PHP/Laravel-fejlesztő és IT-szakember",
-                "description": "Papp Zoltán PHP/Laravel-fejlesztő portfóliója. FotoKlikk-migráció, SaaS-termékek, REST API-k és AI-integrációk. Távmunka munkaviszonyban vagy B2B-ben."
+                "title": "Papp Zoltán | Full-stack fejlesztő",
+                "description": "Papp Zoltán full-stack fejlesztő portfóliója. Üzleti alkalmazások, SaaS-termékek és integrációk a tervezéstől az üzemeltetésig. Távmunkát keresek."
             },
             "skills": {
                 "title": "Technológiák | Papp Zoltán",
@@ -21,8 +21,8 @@
             }
         },
         "home": {
-            "hero_title": "Papp Zoltán · PHP/Laravel-fejlesztő",
-            "hero_text": "2022 óta fejlesztek üzleti alkalmazásokat. A FotoKlikk örökölt WordPress-oldalát Laravelre költöztetem, a FoodPRO-ban pedig a rendeléstől a konyhai nyomtatásig építettem fel a folyamatot. Távmunkában keresek backend vagy full-stack fejlesztői szerepet.",
+            "hero_title": "Papp Zoltán · Full-stack fejlesztő",
+            "hero_text": "Olyan alkalmazásokat akarok építeni, amelyekkel egy csapat órák helyett percek alatt végezhet egy feladattal. Full-stack fejlesztőként az adatmodelltől a felhasználói felületig végiggondolom a megoldást, és az éles működéséért is felelősséget vállalok.",
             "profile_alt": "Papp Zoltán portréja",
             "actions": {
                 "primary": "Írj nekem",
@@ -32,7 +32,7 @@
                 {
                     "icon": "briefcase",
                     "value": "2022",
-                    "label": "óta PHP/Laravel"
+                    "label": "óta fejlesztek üzleti alkalmazásokat"
                 },
                 {
                     "icon": "graduation",
@@ -174,7 +174,7 @@
             },
             "contact": {
                 "title": "Beszéljünk a pozícióról.",
-                "lead": "Ha PHP/Laravel-fejlesztőt keresel, írd meg, min dolgozik a csapat, és milyen feladat várna rám.",
+                "lead": "Ha full-stack fejlesztőt keresel, írd meg, min dolgozik a csapat, és milyen feladat várna rám.",
                 "button": "E-mailt írok",
                 "form_title": "Itt is írhatsz.",
                 "profile_link": "Profil megnyitása",
@@ -660,12 +660,12 @@
             "contact": "Contact"
         },
         "footer": {
-            "line": "PHP/Laravel developer with a broad IT background."
+            "line": "Full-stack developer with a broad IT background."
         },
         "meta": {
             "home": {
-                "title": "Papp Zoltán | PHP/Laravel Developer & IT Professional",
-                "description": "Zoltán Papp’s PHP/Laravel portfolio. Explore a legacy migration, SaaS products, REST APIs and AI integrations. Open to remote employment and B2B roles."
+                "title": "Zoltán Papp | Full-stack Developer",
+                "description": "Zoltán Papp’s full-stack development portfolio. Business applications, SaaS products and integrations from design to production. Open to remote roles."
             },
             "skills": {
                 "title": "Technologies | Papp Zoltán",
@@ -673,8 +673,8 @@
             }
         },
         "home": {
-            "hero_title": "Zoltán Papp · PHP/Laravel Developer",
-            "hero_text": "I’ve been building business applications since 2022. At Oxford One I work on FotoKlikk’s migration from WordPress to Laravel. For FoodPRO I built the ordering flow from checkout to kitchen printing. I’m looking for a remote backend or full-stack role.",
+            "hero_title": "Zoltán Papp · Full-stack Developer",
+            "hero_text": "I want to build applications that help a team finish in minutes what used to take hours. As a full-stack developer, I work through the whole problem, from the data model to the interface, and take responsibility for how the application runs in production.",
             "profile_alt": "Portrait of Papp Zoltán",
             "actions": {
                 "primary": "Write to me",
@@ -683,7 +683,7 @@
             "facts": [
                 {
                     "icon": "briefcase",
-                    "value": "PHP/Laravel",
+                    "value": "Building web apps",
                     "label": "since 2022"
                 },
                 {
@@ -826,7 +826,7 @@
             },
             "contact": {
                 "title": "Get in touch about a role",
-                "lead": "If you’re hiring a PHP/Laravel developer, I’d like to hear what your team is building and where I could contribute.",
+                "lead": "If you’re hiring a full-stack developer, I’d like to hear what your team is building and where I could contribute.",
                 "button": "Send an email",
                 "form_title": "You can write here too.",
                 "profile_link": "Open profile",

@@ -7,7 +7,7 @@ return [
     'szoftlab_url' => env('PORTFOLIO_SZOFTLAB_URL', 'https://szoftlab.hu'),
     'person' => [
         'name' => 'Papp Zoltán',
-        'job_title' => 'PHP/Laravel developer with a broad IT background.',
+        'job_title' => 'Full-stack developer',
         'image' => 'icons/profile-2026-720.jpg',
         'knows_about' => [
             'PHP', 'Laravel', 'JavaScript', 'SQL', 'AI integrations', 'Automation',

@@ -22,7 +22,7 @@
         },
         "home": {
             "hero_title": "Papp Zoltán · Full-stack fejlesztő",
-            "hero_text": "Olyan alkalmazásokat akarok építeni, amelyekkel egy csapat órák helyett percek alatt végezhet egy feladattal. Full-stack fejlesztőként az adatmodelltől a felhasználói felületig végiggondolom a megoldást, és az éles működéséért is felelősséget vállalok.",
+            "hero_text": "Szeretem, amikor egy jól megírt alkalmazás kivált egy egész sor kézi lépést. Full-stack fejlesztőként azzal kezdem, hogy megértem, hogyan dolgozik a csapat. Erre építem az adatmodellt, az API-kat és a felületet, és az éles indulás után is figyelem, hogyan működnek együtt.",
             "profile_alt": "Papp Zoltán portréja",
             "actions": {
                 "primary": "Írj nekem",
@@ -674,7 +674,7 @@
         },
         "home": {
             "hero_title": "Zoltán Papp · Full-stack Developer",
-            "hero_text": "I want to build applications that help a team finish in minutes what used to take hours. As a full-stack developer, I work through the whole problem, from the data model to the interface, and take responsibility for how the application runs in production.",
+            "hero_text": "I like building software that turns a string of manual steps into one simple task. As a full-stack developer, I start by understanding how the team works. That shapes the data model, the APIs and the interface, and I stay involved after launch to see how they work together.",
             "profile_alt": "Portrait of Papp Zoltán",
             "actions": {
                 "primary": "Write to me",

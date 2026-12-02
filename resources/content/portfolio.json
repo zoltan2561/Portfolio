@@ -22,7 +22,7 @@
         },
         "home": {
             "hero_title": "Papp Zoltán · Full-stack fejlesztő",
-            "hero_text": "Ha valaki rendel egy ebédet, engem az egész út érdekel: mit lát a vendég a telefonján, hogyan jut el a rendelés a konyhába, és hol keressem a hibát, ha nem indul el a nyomtató. Rendszergazdából lettem fejlesztő. Ma már saját alkalmazásokat is építek és üzemeltetek, és még mindig az hajt, hogy értsem, hogyan működik együtt az egész.",
+            "hero_text": "Full-stack fejlesztőként önállóan viszek végig egy alkalmazást az első sor kódtól az éles üzemeltetésig. Otthonosan mozgok a felületek, az API-k és az adatbázisok között, és szeretem megérteni, hogyan hat az egyikben hozott döntés a másikra. Azok a feladatok vonzanak, amelyekhez valami újat kell tanulnom. Ha változnak az igények, utánajárok a lehetőségeknek, kipróbálom őket, és ahhoz igazítom a megoldást, ami a gyakorlatban beválik.",
             "profile_alt": "Papp Zoltán portréja",
             "actions": {
                 "primary": "Írj nekem",
@@ -674,7 +674,7 @@
         },
         "home": {
             "hero_title": "Zoltán Papp · Full-stack Developer",
-            "hero_text": "When someone orders lunch, I’m curious about the whole journey. What does the customer see on their phone? How does the order reach the kitchen? And where do I look if the printer stays silent? I started out as a systems administrator. These days I build and run my own applications too, and I still want to understand how all the pieces work together.",
+            "hero_text": "As a full-stack developer, I can take an application from its first line of code to running it in production on my own. I’m comfortable working across interfaces, APIs and databases, and I like understanding how a decision in one affects the others. I’m drawn to work that gives me something new to learn. When requirements change, I explore the options, test them and adapt the solution around what works in practice.",
             "profile_alt": "Portrait of Papp Zoltán",
             "actions": {
                 "primary": "Write to me",

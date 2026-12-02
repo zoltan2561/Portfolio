@@ -203,7 +203,11 @@ class PortfolioSeoTest extends TestCase
                 $this->assertNotSame('', trim($step->getAttribute('data-layers')));
             }
             $this->assertSame(5, $xpath->query('//aside[@data-stack]//li[@data-layer]')->length);
-            $this->assertSame(config("portfolio.locales.{$lang}.home.hero_text"), $xpath->query('//p[@class="v2-intro"]')->item(0)->textContent);
+            $intro = $xpath->query('//p[@class="v2-intro"]');
+            $this->assertCount(2, $intro);
+            foreach (config("portfolio.locales.{$lang}.home.hero_text") as $index => $paragraph) {
+                $this->assertSame($paragraph, $intro->item($index)->textContent);
+            }
             $response->assertDontSee('1-esek és 0-k');
             $response->assertDontSee('ones and zeros');
             $cv = 'docs/Papp_Zoltan_CV_'.strtoupper($lang).'.pdf';

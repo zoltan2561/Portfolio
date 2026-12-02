@@ -9,7 +9,9 @@
     <div class="v2-wrap pz-hero">
         <div class="pz-hero-copy">
             <h1>{{ $page['hero_title'] }}</h1>
-            <p class="v2-intro">{{ $page['hero_text'] }}</p>
+            @foreach ($page['hero_text'] as $paragraph)
+                <p class="v2-intro">{{ $paragraph }}</p>
+            @endforeach
             <div class="v2-actions">
                 <a href="{{ $links['contact'] }}" class="v2-button"><x-portfolio.icon name="mail" />{{ $page['actions']['primary'] }}</a>
                 <a href="{{ $assets['cv'] }}" class="v2-button v2-button-secondary" download><x-portfolio.icon name="download" />{{ $page['actions']['secondary'] }}</a>

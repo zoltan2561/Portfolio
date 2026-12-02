@@ -22,7 +22,10 @@
         },
         "home": {
             "hero_title": "Papp Zoltán · Full-stack fejlesztő",
-            "hero_text": "Full-stack fejlesztőként önállóan viszek végig egy alkalmazást az első sor kódtól az éles üzemeltetésig. Otthonosan mozgok a felületek, az API-k és az adatbázisok között, és szeretem megérteni, hogyan hat az egyikben hozott döntés a másikra. Azok a feladatok vonzanak, amelyekhez valami újat kell tanulnom. Ha változnak az igények, utánajárok a lehetőségeknek, kipróbálom őket, és ahhoz igazítom a megoldást, ami a gyakorlatban beválik.",
+            "hero_text": [
+                "Egy személyben viszek végig szoftvereket a tervezéstől az éles indulásig – a képernyőtől a háttérrendszeren át az adatbázisig. Mivel az egész rendszert átlátom, hamar észreveszem, ha egy változtatás máshol lassulást vagy hibát okozna, és még időben jó irányba terelem.",
+                "Akkor érzem magam igazán elememben, amikor új problémát kell megoldani: ha menet közben alakulnak az igények, utánanézek a legjobb megoldásoknak, kipróbálom őket, és azt építem be, ami a napi használatban tényleg megkönnyíti a munkát."
+            ],
             "profile_alt": "Papp Zoltán portréja",
             "actions": {
                 "primary": "Írj nekem",
@@ -674,7 +677,10 @@
         },
         "home": {
             "hero_title": "Zoltán Papp · Full-stack Developer",
-            "hero_text": "As a full-stack developer, I can take an application from its first line of code to running it in production on my own. I’m comfortable working across interfaces, APIs and databases, and I like understanding how a decision in one affects the others. I’m drawn to work that gives me something new to learn. When requirements change, I explore the options, test them and adapt the solution around what works in practice.",
+            "hero_text": [
+                "I take software from design to launch independently, building everything from the interface to the backend and database. Knowing how the whole system fits together helps me spot when a change could slow something down or break it elsewhere, and adjust before it becomes a problem.",
+                "I’m at my best when there’s a new problem to solve. When requirements evolve, I research the most promising approaches, try them out and build the one that makes people’s day-to-day work easier."
+            ],
             "profile_alt": "Portrait of Papp Zoltán",
             "actions": {
                 "primary": "Write to me",

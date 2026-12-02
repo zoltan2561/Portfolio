@@ -13,7 +13,7 @@
         "meta": {
             "home": {
                 "title": "Papp Zoltán | PHP/Laravel-fejlesztő és IT-szakember",
-                "description": "Papp Zoltán személyes oldala. PHP/Laravel-fejlesztés, technológiák, saját projektek és 10 év tapasztalat az IT több területén."
+                "description": "Papp Zoltán PHP/Laravel-fejlesztő portfóliója. FotoKlikk-migráció, SaaS-termékek, REST API-k és AI-integrációk. Távmunka munkaviszonyban vagy B2B-ben."
             },
             "skills": {
                 "title": "Technológiák | Papp Zoltán",
@@ -21,18 +21,18 @@
             }
         },
         "home": {
-            "hero_title": "A hardvertől a kódig.",
-            "hero_text": "Szia, Zoli vagyok. Tíz éve dolgozom az IT-ban: gépeket javítottam, felhasználóknak segítettem, rendszereket üzemeltettem, ma pedig PHP-val és Laravellel fejlesztek webalkalmazásokat. Ha valami nem működik, addig nem hagyom, amíg ki nem derül, miért.",
+            "hero_title": "Papp Zoltán · PHP/Laravel-fejlesztő",
+            "hero_text": "2022 óta fejlesztek üzleti alkalmazásokat. A FotoKlikk örökölt WordPress-oldalát Laravelre költöztetem, a FoodPRO-ban pedig a rendeléstől a konyhai nyomtatásig építettem fel a folyamatot. Távmunkában keresek backend vagy full-stack fejlesztői szerepet.",
             "profile_alt": "Papp Zoltán portréja",
             "actions": {
                 "primary": "Írj nekem",
-                "secondary": "Önéletrajz letöltése"
+                "secondary": "Magyar CV (PDF)"
             },
             "facts": [
                 {
                     "icon": "briefcase",
-                    "value": "10 év",
-                    "label": "tapasztalat az IT-ban"
+                    "value": "2022",
+                    "label": "óta PHP/Laravel"
                 },
                 {
                     "icon": "graduation",
@@ -41,8 +41,8 @@
                 },
                 {
                     "icon": "chat",
-                    "value": "Angol",
-                    "label": "felsőfokú nyelvtudás"
+                    "value": "Távmunka",
+                    "label": "munkaviszonyban vagy B2B-ben"
                 }
             ],
             "about": {
@@ -55,7 +55,7 @@
                         ]
                     },
                     {
-                        "text": "Szeretem, ha van min gondolkodni és van mit megoldani, és ha közben valami újat is megtanulok, annál jobb. Felsőfokú angol nyelvvizsgám van, és külföldi kollégákkal, nemzetközi projekteken is dolgoztam már.",
+                        "text": "Magyar az anyanyelvem. Angolból az olvasást, az írást és a hallásértést C1-re, a társalgást B2-re, a folyamatos beszédet B1-re értékelem.",
                         "emphasis": []
                     }
                 ],
@@ -88,8 +88,9 @@
                         "labels": [
                             "PHP",
                             "Laravel",
-                            "JavaScript",
-                            "SQL"
+                            "Livewire",
+                            "Filament",
+                            "REST API"
                         ],
                         "level": "Fő fókusz"
                     },
@@ -110,9 +111,9 @@
                         "text": "Szerverekkel, konténerekkel, hálózatokkal és jogosultságokkal is foglalkoztam.",
                         "labels": [
                             "Linux",
-                            "Windows",
-                            "Docker",
-                            "Hálózatok"
+                            "Docker Compose",
+                            "Docker Swarm",
+                            "Kubernetes"
                         ]
                     },
                     {
@@ -136,9 +137,9 @@
                         "title": "FoodPRO",
                         "text": "Saját online rendelési rendszer fizetéssel és adminfelülettel.",
                         "labels": [
-                            "Online rendelés",
-                            "Fizetés",
-                            "Adminfelület"
+                            "Barion",
+                            "Rendeléskövetés",
+                            "Konyhai nyomtatás"
                         ],
                         "image": "assets/portfolio/foodpro-cover.svg",
                         "image_alt": "FoodPRO borító rendelési táskával és evőeszközökkel",
@@ -172,8 +173,8 @@
                 "more_title": "További projektek és referenciák"
             },
             "contact": {
-                "title": "Írj nyugodtan.",
-                "lead": "Van egy ötleted, szakmai kérdésed, vagy csak beszélgetnél a techről? Írj bátran, szívesen válaszolok.",
+                "title": "Beszéljünk a pozícióról.",
+                "lead": "Ha PHP/Laravel-fejlesztőt keresel, írd meg, min dolgozik a csapat, és milyen feladat várna rám.",
                 "button": "E-mailt írok",
                 "form_title": "Itt is írhatsz.",
                 "profile_link": "Profil megnyitása",
@@ -241,14 +242,12 @@
                     },
                     {
                         "kind": "role",
-                        "icon": "chat",
-                        "title": "IT-supporter",
-                        "place": "Hoya Lens",
-                        "text": "L1–L3 szintű támogatás, rendszerfelügyelet és készenlét egy nagyvállalatnál: szerverek, hálózatok, vállalatirányítási rendszerek. Itt tanultam meg, hogy egy hibánál az egész működést kell átlátni, nem csak azt a pontot, ahol kibukik. Nemzetközi projekteken is dolgoztam, és Thaiföldön is voltam kiküldetésen.",
+                        "icon": "code",
+                        "title": "Szabadúszó webfejlesztő",
+                        "place": "Szabadúszás",
+                        "text": "Weboldalakat fejlesztettem ügyfeleknek.",
                         "layers": [
-                            "support",
-                            "ops",
-                            "infra"
+                            "software"
                         ]
                     },
                     {
@@ -262,9 +261,9 @@
                     {
                         "kind": "role",
                         "icon": "code",
-                        "title": "Junior fejlesztő",
-                        "place": "Hoya Lens",
-                        "text": "Itt lett a fejlesztés a fő irányom. PHP-alapú belső gyártástámogató rendszereket fejlesztettem, Oracle PL/SQL lekérdezéseket és riportokat írtam, közben pedig a Dockeres, linuxos üzemeltetésből sem szálltam ki.",
+                        "title": "Gyártástámogató IT / szoftverfejlesztő",
+                        "place": "HOYA Vision Care",
+                        "text": "PHP-ban hibabejelentő és státuszkövető rendszereket fejlesztettem. Oracle PL/SQL-lekérdezéseket optimalizáltam, MySQL- és Oracle-rendszereket kötöttem össze, és éles gyártási hibákat vizsgáltam ki.",
                         "layers": [
                             "software",
                             "ops",
@@ -274,9 +273,9 @@
                     {
                         "kind": "role",
                         "icon": "code",
-                        "title": "Medior fejlesztő",
-                        "place": "Oxford One",
-                        "text": "Jelenleg itt dolgozom medior Laravel-fejlesztőként, webes rendszereken és adminfelületeken.",
+                        "title": "Szoftverfejlesztő",
+                        "place": "Oxford One Zrt.",
+                        "text": "Laravel-alkalmazásokat és REST API-kat fejlesztek és tesztelek. A FotoKlikk Laravel 12-re költöztetésénél az örökölt adatokkal, URL-ekkel és közösségi funkciókkal dolgozom. A Sziklakórház projektjében kijelzőkkel és fizetési integrációkkal foglalkozom.",
                         "layers": [
                             "software"
                         ],
@@ -285,9 +284,9 @@
                     {
                         "kind": "role",
                         "icon": "briefcase",
-                        "title": "Vezető fejlesztő",
+                        "title": "Alapító és fejlesztő",
                         "place": "SzoftLab",
-                        "text": "A saját szoftveres vállalkozásom. Itt minden rajtam múlik a tervezéstől az üzemeltetésig: így készült a FoodPRO, a SzervizPRO és a NapiInfo is.",
+                        "text": "A főállásom mellett a FoodPRO, SzalonPRO és SzervizPRO termékeket tervezem, fejlesztem és üzemeltetem. A SzalonPRO több vállalkozás időpontfoglalását kezeli, Google Naptár-integrációval.",
                         "layers": [
                             "software",
                             "infra",
@@ -348,8 +347,7 @@
                         },
                         {
                             "name": "Tailwind CSS",
-                            "mark": "TW",
-                            "level": "Alapismeret"
+                            "mark": "TW"
                         },
                         {
                             "name": "Bootstrap",
@@ -359,6 +357,57 @@
                         {
                             "name": "Spring",
                             "mark": "SP",
+                            "level": "Alapismeret"
+                        },
+                        {
+                            "name": "OOP",
+                            "mark": "OO"
+                        },
+                        {
+                            "name": "Livewire",
+                            "mark": "LI"
+                        },
+                        {
+                            "name": "Filament",
+                            "mark": "FI"
+                        },
+                        {
+                            "name": "REST API",
+                            "mark": "RE"
+                        },
+                        {
+                            "name": "React",
+                            "mark": "RE"
+                        },
+                        {
+                            "name": "Angular",
+                            "mark": "AN"
+                        },
+                        {
+                            "name": "Node.js",
+                            "mark": "NO"
+                        },
+                        {
+                            "name": "Perl",
+                            "mark": "PE"
+                        },
+                        {
+                            "name": "Rust",
+                            "mark": "RU"
+                        },
+                        {
+                            "name": "Vue.js",
+                            "mark": "VU",
+                            "level": "Alapismeret"
+                        },
+                        {
+                            "name": "WebSocket",
+                            "mark": "WE",
+                            "level": "Alapismeret"
+                        },
+                        {
+                            "name": "Service Layer Pattern",
+                            "mark": "SE",
                             "level": "Alapismeret"
                         }
                     ]
@@ -385,6 +434,25 @@
                         {
                             "name": "Oracle SQL / PL/SQL",
                             "mark": "OR"
+                        },
+                        {
+                            "name": "PostgreSQL",
+                            "mark": "PO"
+                        },
+                        {
+                            "name": "Redis",
+                            "mark": "RE",
+                            "level": "Alapismeret"
+                        },
+                        {
+                            "name": "MongoDB",
+                            "mark": "MO",
+                            "level": "Alapismeret"
+                        },
+                        {
+                            "name": "Elasticsearch",
+                            "mark": "EL",
+                            "level": "Önképzés"
                         }
                     ],
                     "note": "Adatmodellezés · Indexelés · Lekérdezések"
@@ -394,7 +462,7 @@
                     "title": "AI és automatizálás",
                     "nav": "AI és automatizálás",
                     "icon": "workflow",
-                    "text": "API-integrációk, automatizált feladatok és AI az alkalmazásokban.",
+                    "text": "Több AI-szolgáltató API-ját és Ollamával futtatott helyi modelleket integrálok alkalmazásokba.",
                     "items": [
                         {
                             "name": "API-integrációk",
@@ -453,6 +521,14 @@
                         {
                             "name": "Samba",
                             "mark": "SM"
+                        },
+                        {
+                            "name": "Docker Swarm",
+                            "mark": "DO"
+                        },
+                        {
+                            "name": "Kubernetes",
+                            "mark": "KU"
                         }
                     ],
                     "note": "LAN · Wi-Fi · DHCP · VLAN · Hálózati hibakeresés",
@@ -559,16 +635,8 @@
                             "mark": "SB"
                         },
                         {
-                            "name": "Node.js",
-                            "mark": "N"
-                        },
-                        {
                             "name": "TypeScript",
                             "mark": "TS"
-                        },
-                        {
-                            "name": "React",
-                            "mark": "R"
                         },
                         {
                             "name": "Next.js",
@@ -597,7 +665,7 @@
         "meta": {
             "home": {
                 "title": "Papp Zoltán | PHP/Laravel Developer & IT Professional",
-                "description": "Papp Zoltán’s personal website. PHP/Laravel development, technologies, personal projects and 10 years of experience across IT."
+                "description": "Zoltán Papp’s PHP/Laravel portfolio. Explore a legacy migration, SaaS products, REST APIs and AI integrations. Open to remote employment and B2B roles."
             },
             "skills": {
                 "title": "Technologies | Papp Zoltán",
@@ -605,18 +673,18 @@
             }
         },
         "home": {
-            "hero_title": "From hardware to code.",
-            "hero_text": "Hi, I'm Zoli. I've spent ten years in IT: I've fixed machines, helped users, run systems, and these days I build web applications with PHP and Laravel. When something doesn't work, I don't let it go until I know why.",
+            "hero_title": "Zoltán Papp · PHP/Laravel Developer",
+            "hero_text": "I’ve been building business applications since 2022. At Oxford One I work on FotoKlikk’s migration from WordPress to Laravel. For FoodPRO I built the ordering flow from checkout to kitchen printing. I’m looking for a remote backend or full-stack role.",
             "profile_alt": "Portrait of Papp Zoltán",
             "actions": {
                 "primary": "Write to me",
-                "secondary": "Download my CV"
+                "secondary": "English CV (PDF)"
             },
             "facts": [
                 {
                     "icon": "briefcase",
-                    "value": "10 years",
-                    "label": "of experience across IT"
+                    "value": "PHP/Laravel",
+                    "label": "since 2022"
                 },
                 {
                     "icon": "graduation",
@@ -625,8 +693,8 @@
                 },
                 {
                     "icon": "chat",
-                    "value": "English",
-                    "label": "advanced English proficiency"
+                    "value": "Remote",
+                    "label": "employment or B2B"
                 }
             ],
             "about": {
@@ -639,7 +707,7 @@
                         ]
                     },
                     {
-                        "text": "I like having something to think through and a problem to solve, and if I learn something new along the way, even better. I hold an advanced English language exam qualification and have worked with colleagues abroad on international projects.",
+                        "text": "Hungarian is my native language. I rate my English reading, writing and listening at C1, spoken interaction at B2 and spoken production at B1.",
                         "emphasis": []
                     }
                 ],
@@ -672,8 +740,9 @@
                         "labels": [
                             "PHP",
                             "Laravel",
-                            "JavaScript",
-                            "SQL"
+                            "Livewire",
+                            "Filament",
+                            "REST API"
                         ],
                         "level": "Main focus"
                     },
@@ -694,9 +763,9 @@
                         "text": "I’ve also worked with servers, containers, networks and permissions.",
                         "labels": [
                             "Linux",
-                            "Windows",
-                            "Docker",
-                            "Networks"
+                            "Docker Compose",
+                            "Docker Swarm",
+                            "Kubernetes"
                         ]
                     },
                     {
@@ -720,9 +789,9 @@
                         "title": "FoodPRO",
                         "text": "My own online ordering system with payments and an admin interface.",
                         "labels": [
-                            "Online ordering",
-                            "Payments",
-                            "Admin interface"
+                            "Barion",
+                            "Order tracking",
+                            "Kitchen printing"
                         ],
                         "image": "assets/portfolio/foodpro-cover.svg",
                         "image_alt": "FoodPRO cover with an ordering bag and cutlery",
@@ -756,8 +825,8 @@
                 "more_title": "More projects and references"
             },
             "contact": {
-                "title": "Get in touch.",
-                "lead": "Got an idea, a professional question, or just want to talk tech? Drop me a line, I'm happy to reply.",
+                "title": "Get in touch about a role",
+                "lead": "If you’re hiring a PHP/Laravel developer, I’d like to hear what your team is building and where I could contribute.",
                 "button": "Send an email",
                 "form_title": "You can write here too.",
                 "profile_link": "Open profile",
@@ -825,14 +894,12 @@
                     },
                     {
                         "kind": "role",
-                        "icon": "chat",
-                        "title": "IT support",
-                        "place": "Hoya Lens",
-                        "text": "L1–L3 support, system monitoring and on-call duty at a large company: servers, networks, enterprise resource planning systems. I learned that with any issue you need to understand the whole operation, not just the spot where it surfaces. I also worked on international projects, including an assignment in Thailand.",
+                        "icon": "code",
+                        "title": "Freelance web developer",
+                        "place": "Freelance",
+                        "text": "I built websites for clients.",
                         "layers": [
-                            "support",
-                            "ops",
-                            "infra"
+                            "software"
                         ]
                     },
                     {
@@ -846,9 +913,9 @@
                     {
                         "kind": "role",
                         "icon": "code",
-                        "title": "Junior developer",
-                        "place": "Hoya Lens",
-                        "text": "This is where development became my main focus. I built PHP-based internal production support systems, wrote Oracle PL/SQL queries and reports, and stayed involved in running things on Docker and Linux.",
+                        "title": "Production support IT / software developer",
+                        "place": "HOYA Vision Care",
+                        "text": "I developed PHP tools for reporting issues and tracking production status, optimised Oracle PL/SQL queries, integrated MySQL with Oracle and investigated production incidents.",
                         "layers": [
                             "software",
                             "ops",
@@ -858,9 +925,9 @@
                     {
                         "kind": "role",
                         "icon": "code",
-                        "title": "Mid-level developer",
-                        "place": "Oxford One",
-                        "text": "I currently work here as a mid-level Laravel developer, on web systems and admin interfaces.",
+                        "title": "Software developer",
+                        "place": "Oxford One Zrt.",
+                        "text": "I develop and test Laravel applications and REST APIs. On FotoKlikk’s migration to Laravel 12 I work with legacy data, URLs and community features. My work for Hospital in the Rock includes signage and payment integrations.",
                         "layers": [
                             "software"
                         ],
@@ -869,9 +936,9 @@
                     {
                         "kind": "role",
                         "icon": "briefcase",
-                        "title": "Lead developer",
+                        "title": "Founder and developer",
                         "place": "SzoftLab",
-                        "text": "My own software business. Everything is on me, from design to operations: this is where FoodPRO, SzervizPRO and NapiInfo were built.",
+                        "text": "Alongside my employment I design, develop and operate FoodPRO, SzalonPRO and SzervizPRO. SzalonPRO handles booking for multiple businesses and integrates with Google Calendar.",
                         "layers": [
                             "software",
                             "infra",
@@ -932,8 +999,7 @@
                         },
                         {
                             "name": "Tailwind CSS",
-                            "mark": "TW",
-                            "level": "Basic knowledge"
+                            "mark": "TW"
                         },
                         {
                             "name": "Bootstrap",
@@ -943,6 +1009,57 @@
                         {
                             "name": "Spring",
                             "mark": "SP",
+                            "level": "Basic knowledge"
+                        },
+                        {
+                            "name": "OOP",
+                            "mark": "OO"
+                        },
+                        {
+                            "name": "Livewire",
+                            "mark": "LI"
+                        },
+                        {
+                            "name": "Filament",
+                            "mark": "FI"
+                        },
+                        {
+                            "name": "REST API",
+                            "mark": "RE"
+                        },
+                        {
+                            "name": "React",
+                            "mark": "RE"
+                        },
+                        {
+                            "name": "Angular",
+                            "mark": "AN"
+                        },
+                        {
+                            "name": "Node.js",
+                            "mark": "NO"
+                        },
+                        {
+                            "name": "Perl",
+                            "mark": "PE"
+                        },
+                        {
+                            "name": "Rust",
+                            "mark": "RU"
+                        },
+                        {
+                            "name": "Vue.js",
+                            "mark": "VU",
+                            "level": "Basic knowledge"
+                        },
+                        {
+                            "name": "WebSocket",
+                            "mark": "WE",
+                            "level": "Basic knowledge"
+                        },
+                        {
+                            "name": "Service Layer Pattern",
+                            "mark": "SE",
                             "level": "Basic knowledge"
                         }
                     ]
@@ -969,6 +1086,25 @@
                         {
                             "name": "Oracle SQL / PL/SQL",
                             "mark": "OR"
+                        },
+                        {
+                            "name": "PostgreSQL",
+                            "mark": "PO"
+                        },
+                        {
+                            "name": "Redis",
+                            "mark": "RE",
+                            "level": "Basic knowledge"
+                        },
+                        {
+                            "name": "MongoDB",
+                            "mark": "MO",
+                            "level": "Basic knowledge"
+                        },
+                        {
+                            "name": "Elasticsearch",
+                            "mark": "EL",
+                            "level": "Self-taught"
                         }
                     ],
                     "note": "Data modelling · Indexing · Queries"
@@ -978,7 +1114,7 @@
                     "title": "AI and automation",
                     "nav": "AI and automation",
                     "icon": "workflow",
-                    "text": "API integrations, automated tasks and AI in applications.",
+                    "text": "I integrate multiple AI providers and local models served by Ollama into applications.",
                     "items": [
                         {
                             "name": "API integrations",
@@ -1037,6 +1173,14 @@
                         {
                             "name": "Samba",
                             "mark": "SM"
+                        },
+                        {
+                            "name": "Docker Swarm",
+                            "mark": "DO"
+                        },
+                        {
+                            "name": "Kubernetes",
+                            "mark": "KU"
                         }
                     ],
                     "note": "LAN · Wi-Fi · DHCP · VLAN · Network troubleshooting",
@@ -1143,16 +1287,8 @@
                             "mark": "SB"
                         },
                         {
-                            "name": "Node.js",
-                            "mark": "N"
-                        },
-                        {
                             "name": "TypeScript",
                             "mark": "TS"
-                        },
-                        {
-                            "name": "React",
-                            "mark": "R"
                         },
                         {
                             "name": "Next.js",

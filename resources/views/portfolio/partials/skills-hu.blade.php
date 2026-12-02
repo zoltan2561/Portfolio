@@ -72,5 +72,5 @@
     <li>CI/CD pipeline és automatikus tesztelés Docker környezetben</li>
   </ul>
 
-  <a href="/cv.pdf" class="cv-button" download>📄 Önéletrajz letöltése (PDF)</a>
+  <a href="/docs/Papp_Zoltan_CV_HU.pdf" class="cv-button" download>📄 Önéletrajz letöltése (PDF)</a>
 </section>

@@ -37,3 +37,4 @@ Thumbs.db
 /storage/app/private/randi/
 /storage/app/private/randi-backups/
 /artifacts/randi/
+/stats/*.json

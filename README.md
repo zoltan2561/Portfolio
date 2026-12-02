@@ -1,23 +1,34 @@
-# Papp Zoltan Portfolio
+# Papp Zoltán · PHP/Laravel fejlesztő
 
-## Személyes randimeghívó
+2022 óta fejlesztek üzleti alkalmazásokat. Az Oxford One-nál a FotoKlikk WordPressről Laravel 12-re költöztetésén dolgozom. A főállásom mellett a SzoftLabnál éttermi rendelési, időpontfoglalási és szervizügyviteli rendszereket tervezek, fejlesztek és üzemeltetek.
 
-A randimodul névre szóló linkkészítővel, külön SQLite-adatbázissal és védett `/randi/admin` kezelőfelülettel működik. A `/randi` az adminhoz irányít; a névbekérő (`/randi/admin/new`) és a mentés nélküli demó (`/randi/demo`) adminbelépést igényel. Nyilvánosan az adminbelépő és a személyes `/randi/{token}` meghívók érhetők el. Telepítés, adminjelszóhash, mentés/visszaállítás, tesztek és az első elküldhető link lépései: [docs/RANDI_SETUP.md](docs/RANDI_SETUP.md).
+Távmunkában keresek backend vagy full-stack fejlesztői szerepet, munkaviszonyban vagy B2B együttműködésben. **Kapcsolat:** munka@szoftlab.hu.
 
-A titkos link birtokosa válaszolhat: ez nem igazolja a címzett személyazonosságát. Csak a token lenyomatát tároljuk, de a tárhely hozzáférési naplói tartalmazhatják a teljes megosztott URL-t. A címzettnek az adminban készült személyes linket küldd; a `/randi/demo` nem ment választ.
+[Magyar portfólió](https://pzoli.com/) · [English portfolio](https://pzoli.com/?lang=en) · [Magyar CV](public/docs/Papp_Zoltan_CV_HU.pdf) · [English CV](public/docs/Papp_Zoltan_CV_EN.pdf)
 
-Szia, Zoli vagyok, webfejleszto. Ez az oldal a sajat portfolio oldalam, ahol igyekszem megmutatni, milyen szemlelettel dolgozom, milyen skillekben mozgok otthonosan, es hogyan tudok valodi segitseget adni ugyfeleknek.
+## A kódban
 
-A technologia, a programozas es ugy altalaban az IT vilaga regota kozel all hozzam. Nem csak az erdekel, hogy valami mukodjon, hanem az is, hogy gyors, atlathato, stabil es hosszu tavon is vallalhato legyen. Szeretek olyan megoldasokat epiteni, ahol a jo megjelenes, a technikai hatter es a gyakorlati hasznossag egyutt ad ki egy eros vegeredmenyt.
+Ez a tároló a kétnyelvű portfólió Laravel 12 és Blade alapú forráskódját tartalmazza.
 
-Ez a portfolio oldal reszben bemutatkozas, reszben szakmai kirakat. Itt probalom prezentalni a skilljeimet, a gondolkodasmodomat, a technologiai erdeklodesemet, es azokat a teruleteket, ahol erteket tudok adni. A celom az is, hogy uj ugyfelek megtalaljanak, es gyorsan lassak, miben tudok segiteni nekik.
+- A [portfólió vezérlője](app/Http/Controllers/PortfolioController.php) állítja össze a magyar és angol oldalakat, a nyelvi URL-eket és a keresőknek szánt metaadatokat.
+- A [tartalom](resources/content/portfolio.json) és a [Blade nézetek](resources/views/portfolio) külön szerkeszthetők.
+- A [kapcsolati űrlap](app/Http/Controllers/ContactController.php) validálja az üzenetet. Az [útvonalak](routes/web.php) korlátozzák a küldések gyakoriságát.
+- A [funkcionális tesztek](tests/Feature) többek között a nyelvváltást, a projektlinkeket, az űrlapot és a statisztikák hozzáférését ellenőrzik.
 
-Az oldalon megtalalhato:
+## Helyi futtatás
 
-- egy rovid bemutatkozas rolam
-- a fontosabb technologiaim es szakmai teruleteim
-- nehany projekt vagy irany, amin keresztul jobban latszik, hogyan dolgozom
-- kapcsolatfelveteli lehetoseg
-- egy egyszeru statisztikai felulet a latogatottsag kovetesere
+PHP 8.2 vagy újabb, Composer és a tesztekhez a PDO SQLite bővítmény szükséges. A portfólió saját CSS- és JavaScript-fájljai a public könyvtárban találhatók.
 
-Ez a projekt szamomra nem csak egy weboldal, hanem egy digitalis nevjegy is. Olyan hely, ahol osszeer a webfejlesztes, az automatizalas, a kivancsisagom a technologia irant, es az a cel, hogy folyamatosan fejlodjek, jobb rendszereket epitsek, es kozben uj egyuttmukodeseket hozzak letre.
+```sh
+composer install
+```
+
+Másold a `.env.example` fájlt `.env` néven. Helyi futtatáshoz állítsd be az `APP_ENV=local`, `APP_URL=http://127.0.0.1:8000` és `MAIL_MAILER=log` értékeket.
+
+```sh
+php artisan key:generate
+php artisan test
+php artisan serve
+```
+
+A portfólió a [helyi kezdőlapon](http://127.0.0.1:8000) érhető el. Az üzemeltetés részletei a [kiadási útmutatóban](docs/RELEASE_CHECKLIST.md), a külön meghívómodul leírása a [modul dokumentációjában](docs/RANDI_SETUP.md) található.

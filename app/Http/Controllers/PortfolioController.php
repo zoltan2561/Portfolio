@@ -164,7 +164,7 @@ class PortfolioController extends Controller
                 'profileWebp480' => asset('icons/profile-2026-480.webp'),
                 'profileWebp720' => asset('icons/profile-2026-720.webp'),
                 'profileFallback' => asset('icons/profile-2026-720.jpg'),
-                'cv' => asset('cv.pdf'),
+                'cv' => asset('docs/Papp_Zoltan_CV_'.strtoupper($lang).'.pdf'),
                 'fontMono' => asset('fonts/jetbrains-mono-latin-wght-normal.woff2'),
                 'fontSans' => asset('fonts/onest-latin-wght-normal.woff2'),
             ],

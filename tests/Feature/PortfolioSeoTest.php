@@ -79,19 +79,19 @@ class PortfolioSeoTest extends TestCase
             ->assertSee('Kicsit rólam')
             ->assertSee('href="'.route('home').'#palya"', false)
             ->assertSee('Így jutottam el a kódig.')
-            ->assertSee('A hardvertől a kódig.')
+            ->assertSee('Papp Zoltán · PHP/Laravel-fejlesztő')
             ->assertSee('Mind az öt réteget belülről ismerem.')
             ->assertSee('Megkeresem az okát.')
             ->assertSee('Programtervező informatikus BSc')
             ->assertSee('Nyíregyházi Egyetem')
-            ->assertSee('felsőfokú nyelvtudás')
+            ->assertSee('társalgást B2-re')
             ->assertDontSee('Kíváncsiságból indult.')
             ->assertDontSee('Tudásom')
             ->assertDontSee('id="preloader"', false)
             ->assertDontSee('id="typewriter"', false)
             ->assertDontSee('id="szolgaltatasok"', false)
             ->assertDontSee('ingyenes felmérés')
-            ->assertSee('Hoya Lens')
+            ->assertSee('HOYA Vision Care')
             ->assertSee('Oxford One');
 
         $this->get('/?lang=en')
@@ -99,17 +99,17 @@ class PortfolioSeoTest extends TestCase
             ->assertSee('href="'.route('home', ['lang' => 'en']).'#tudas"', false)
             ->assertSee('Technologies')
             ->assertSee('How I got to code.')
-            ->assertSee('From hardware to code.')
+            ->assertSee('Zoltán Papp · PHP/Laravel Developer')
             ->assertSee('I know all five layers from the inside.')
             ->assertSee('I find the cause.')
             ->assertSee('BSc in Computer Science')
             ->assertSee('University of Nyíregyháza')
-            ->assertSee('advanced English proficiency')
+            ->assertSee('spoken interaction at B2')
             ->assertDontSee('It started with curiosity.')
             ->assertDontSee('My knowledge')
             ->assertDontSee('ProfessionalService')
             ->assertDontSee('free discovery')
-            ->assertSee('Hoya Lens')
+            ->assertSee('HOYA Vision Care')
             ->assertSee('Oxford One');
     }
 
@@ -192,11 +192,11 @@ class PortfolioSeoTest extends TestCase
             $steps = $xpath->query('//ol[@id="eletut"]/li');
             $this->assertSame(8, $steps->length);
             $roles = $lang === 'hu'
-                ? ['Rendszergazda', 'IT-supporter', 'Junior fejlesztő', 'Medior fejlesztő', 'Vezető fejlesztő']
-                : ['Systems administrator', 'IT support', 'Junior developer', 'Mid-level developer', 'Lead developer'];
+                ? ['Rendszergazda', 'Szabadúszó webfejlesztő', 'Gyártástámogató IT / szoftverfejlesztő', 'Szoftverfejlesztő', 'Alapító és fejlesztő']
+                : ['Systems administrator', 'Freelance web developer', 'Production support IT / software developer', 'Software developer', 'Founder and developer'];
             $roleSteps = $xpath->query('//ol[@id="eletut"]/li[contains(@class, "pz-step-role")]');
             $this->assertSame(5, $roleSteps->length);
-            foreach (['Hétvezér Iskola', 'Hoya Lens', 'Hoya Lens', 'Oxford One', 'SzoftLab'] as $index => $employer) {
+            foreach (['Hétvezér Iskola', ($lang === 'hu' ? 'Szabadúszás' : 'Freelance'), 'HOYA Vision Care', 'Oxford One', 'SzoftLab'] as $index => $employer) {
                 $step = $roleSteps->item($index);
                 $this->assertSame($roles[$index], $xpath->query('.//h3', $step)->item(0)->textContent);
                 $this->assertStringStartsWith($employer, $xpath->query('.//p[@class="pz-step-place"]', $step)->item(0)->textContent);
@@ -206,17 +206,10 @@ class PortfolioSeoTest extends TestCase
             $this->assertSame(config("portfolio.locales.{$lang}.home.hero_text"), $xpath->query('//p[@class="v2-intro"]')->item(0)->textContent);
             $response->assertDontSee('1-esek és 0-k');
             $response->assertDontSee('ones and zeros');
-            if ($lang === 'hu') {
-                $response->assertSee('Thaiföldön');
-                $response->assertSee('Felsőfokú angol nyelvvizsgám van');
-                $response->assertSee('medior Laravel-fejlesztőként');
-                $response->assertSee('Vezető fejlesztő');
-            } else {
-                $response->assertSee('Thailand');
-                $response->assertSee('advanced English language exam qualification');
-                $response->assertSee('mid-level Laravel developer');
-                $response->assertSee('Lead developer');
-            }
+            $cv = 'docs/Papp_Zoltan_CV_'.strtoupper($lang).'.pdf';
+            $response->assertSee('href="'.asset($cv).'"', false);
+            $this->assertFileExists(public_path($cv));
+            $response->assertSee('Laravel 12')->assertSee('SzalonPRO')->assertSee('munka@szoftlab.hu');
         }
     }
 
@@ -241,16 +234,16 @@ class PortfolioSeoTest extends TestCase
             $mainFocus = array_values(array_filter($development, fn ($item) => ($item['level'] ?? '') === ($lang === 'hu' ? 'Fő fókusz' : 'Main focus')));
             $this->assertSame(['PHP', 'Laravel'], array_column($mainFocus, 'name'));
             $basic = array_values(array_filter($development, fn ($item) => ($item['level'] ?? '') === ($lang === 'hu' ? 'Alapismeret' : 'Basic knowledge')));
-            $this->assertSame(['Tailwind CSS', 'Bootstrap', 'Spring'], array_column($basic, 'name'));
+            $this->assertSame(['Bootstrap', 'Spring', 'Vue.js', 'WebSocket', 'Service Layer Pattern'], array_column($basic, 'name'));
             $document = new \DOMDocument;
             @$document->loadHTML('<?xml encoding="utf-8" ?>'.$html);
             $xpath = new \DOMXPath($document);
             $learning = $xpath->query('//section[@id="fejlodes"]')->item(0);
-            foreach (['Java', 'Spring Boot', 'Node.js', 'TypeScript', 'React', 'Next.js'] as $technology) {
+            foreach (['Java', 'Spring Boot', 'TypeScript', 'Next.js'] as $technology) {
                 $this->assertSame(1, $xpath->query('.//li/span[not(@aria-hidden) and text()="'.$technology.'"]', $learning)->length);
             }
             $this->assertStringContainsString($lang === 'hu' ? 'Fejlődési irányok' : 'Learning focus', $learning->textContent);
-            $this->assertSame(9, $xpath->query('.//li', $learning)->length);
+            $this->assertSame(7, $xpath->query('.//li', $learning)->length);
         }
     }
 

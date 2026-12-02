@@ -92,5 +92,5 @@
     <li>Advanced Laravel (modular structure, Service/Repository patterns)</li>
     <li>CI/CD pipelines and automated testing in Docker environments</li>
   </ul>
-  <a href="/cv.pdf" class="cv-button" download>📄 Download CV (PDF)</a>
+  <a href="/docs/Papp_Zoltan_CV_EN.pdf" class="cv-button" download>📄 Download CV (PDF)</a>
 </section>

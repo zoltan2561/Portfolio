@@ -9,6 +9,7 @@ web
 ## Users
 
 - Recruiters, hiring managers and tech leads who land on pzoli.com from LinkedIn, GitHub or a CV link and want to judge in under a minute who Papp Zoltán is, what he has done and whether he is worth a call.
+- Hiring teams looking for a remote PHP/Laravel backend or full-stack developer, for employment or B2B.
 - Small-business owners and prospective clients (mostly Hungarian) who want to know whether he can build or run their system; the commercial offer itself lives on SzoftLab (szoftlab.hu).
 - Peers and acquaintances who want to get in touch.
 
@@ -18,7 +19,7 @@ Personal professional portfolio and digital business card of Papp Zoltán (pzoli
 
 ## Positioning
 
-Not "a Laravel developer". A developer who started by keeping machines alive and supporting users, then ran infrastructure, then moved into software — so he builds systems thinking about how they run in production and how the people using them feel. The career path itself is the proof.
+PHP/Laravel developer with experience taking SaaS applications from design through production operations. The homepage connects that experience to specific projects, code and a localized CV.
 
 ## Operating Context
 
@@ -28,7 +29,7 @@ Not "a Laravel developer". A developer who started by keeping machines alive and
 
 ## Capabilities and Constraints
 
-- Must keep: contact form (CSRF, honeypot, throttle), language switch, SEO meta / JSON-LD / hreflang, CV PDF download (`public/cv.pdf`), links to SzoftLab and social profiles, visitor counter, statistics page.
+- Must keep: contact form (CSRF, honeypot, throttle), language switch, SEO meta / JSON-LD / hreflang, localized PDF downloads in `public/docs/`, links to SzoftLab and social profiles, visitor counter, statistics page.
 - No build-step requirement for the public site today (plain CSS/JS in `public/`); keep it deployable on the current shared hosting.
 - Career timeline is shown **without dates** (owner's decision); order only.
 
@@ -39,8 +40,8 @@ Not "a Laravel developer". A developer who started by keeping machines alive and
 
 ## Evidence on Hand
 
-- Career order (from the site, owner-confirmed): interest in IT since age 6 → maths–IT secondary school (Nagydobrony) → system administrator, Hétvezér Iskola → IT supporter, Hoya → junior developer, Hoya → medior developer, Oxford One → lead developer, SzoftLab. Programtervező informatikus BSc, Nyíregyházi Egyetem. International work incl. a posting in Thailand. English: C1 (advanced).
-- CV PDF: `public/cv.pdf` (older version; lists freelance frontend work and Hoya duties: PHP production systems, Oracle PL/SQL, Power BI/Automate, Docker, Linux/Samba, Meraki).
+- Career and language levels follow the current Hungarian and English CVs. SzoftLab runs alongside employment at Oxford One.
+- CV downloads use the active page language.
 - Projects: FoodPRO (foodpro.shop), NapiInfo (napiinfo.com), SzervizPRO (szerviz.pro) plus references in `portfolio-references.json`; cover SVGs in `public/assets/portfolio/`.
 - Portrait photos in `public/icons/profile-2026-*`.
 - Absent, must not be fabricated: employment dates, client testimonials, client names beyond those listed, metrics or numbers other than "10 years in IT".

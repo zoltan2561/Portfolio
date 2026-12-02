@@ -90,7 +90,7 @@ class PortfolioProjectsTest extends TestCase
             foreach (['FotoKlikk', 'SzoftLab', 'GyrosCity', 'ZCutzBarber', 'TiszaszalkaSE.com'] as $name) {
                 $this->assertStringContainsString($name, $details->item(0)->textContent);
             }
-            foreach (['https://fotoklikk.eu/', 'https://szoftlab.hu', 'https://gyroscity.eu', 'https://zcutzbarber.com', 'https://tiszaszalkase.com'] as $url) {
+            foreach (['https://fotoklikk.net/', 'https://szoftlab.hu', 'https://gyroscity.eu', 'https://zcutzbarber.com', 'https://tiszaszalkase.com'] as $url) {
                 $this->assertSame(1, $xpath->query('.//a[@href="'.$url.'"]', $details->item(0))->length);
             }
             $this->assertStringNotContainsString('NapiInfo', $details->item(0)->textContent);

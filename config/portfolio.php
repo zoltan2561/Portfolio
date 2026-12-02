@@ -14,7 +14,7 @@ return [
             'Linux', 'Docker', 'Networks', 'Hardware', 'IT support',
         ],
         'contact' => [
-            'email' => 'melo@pzoli.com',
+            'email' => 'munka@szoftlab.hu',
             'linkedin' => 'https://linkedin.com/in/papp-zoltán-41a7a4172/',
             'github' => 'https://github.com/zoltan2561',
             'instagram' => 'https://www.instagram.com/zoltan.ppp/',

@@ -22,7 +22,7 @@
         },
         "home": {
             "hero_title": "Papp Zoltán · Full-stack fejlesztő",
-            "hero_text": "Szeretem, amikor egy jól megírt alkalmazás kivált egy egész sor kézi lépést. Full-stack fejlesztőként azzal kezdem, hogy megértem, hogyan dolgozik a csapat. Erre építem az adatmodellt, az API-kat és a felületet, és az éles indulás után is figyelem, hogyan működnek együtt.",
+            "hero_text": "Ha valaki rendel egy ebédet, engem az egész út érdekel: mit lát a vendég a telefonján, hogyan jut el a rendelés a konyhába, és hol keressem a hibát, ha nem indul el a nyomtató. Rendszergazdából lettem fejlesztő. Ma már saját alkalmazásokat is építek és üzemeltetek, és még mindig az hajt, hogy értsem, hogyan működik együtt az egész.",
             "profile_alt": "Papp Zoltán portréja",
             "actions": {
                 "primary": "Írj nekem",
@@ -674,7 +674,7 @@
         },
         "home": {
             "hero_title": "Zoltán Papp · Full-stack Developer",
-            "hero_text": "I like building software that turns a string of manual steps into one simple task. As a full-stack developer, I start by understanding how the team works. That shapes the data model, the APIs and the interface, and I stay involved after launch to see how they work together.",
+            "hero_text": "When someone orders lunch, I’m curious about the whole journey. What does the customer see on their phone? How does the order reach the kitchen? And where do I look if the printer stays silent? I started out as a systems administrator. These days I build and run my own applications too, and I still want to understand how all the pieces work together.",
             "profile_alt": "Portrait of Papp Zoltán",
             "actions": {
                 "primary": "Write to me",

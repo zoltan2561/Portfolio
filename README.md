@@ -1,6 +1,6 @@
 # Papp Zoltán · Full-stack fejlesztő
 
-2022 óta fejlesztek üzleti alkalmazásokat. Az Oxford One-nál a FotoKlikk WordPressről Laravel 12-re költöztetésén dolgozom. A főállásom mellett a SzoftLabnál éttermi rendelési, időpontfoglalási és szervizügyviteli rendszereket tervezek, fejlesztek és üzemeltetek.
+2022 óta fejlesztek üzleti alkalmazásokat. Az Oxford One-nál medior full-stack fejlesztőként Laravelben és Pythonban dolgozom. A REST API-k és fizetési szolgáltatások integrációja mellett DevOps-feladatokkal, automatizálással és AI-integrációval foglalkozom. A főállásom mellett a SzoftLabnál éttermi rendelési, időpontfoglalási és szervizügyviteli rendszereket tervezek, fejlesztek és üzemeltetek.
 
 Távmunkában keresek backend vagy full-stack fejlesztői szerepet, munkaviszonyban vagy B2B együttműködésben. **Kapcsolat:** munka@szoftlab.hu.
 

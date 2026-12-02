@@ -55,7 +55,7 @@
             "title": "FotoKlikk",
             "url": "https://fotoklikk.net/",
             "display_title": "FotoKlikk",
-            "display_text": "Fotográfiai portál.",
+            "display_text": "Fotográfiai közösségi portál. WordPressről Laravel 12-re költöztetés, az örökölt adatok és URL-ek megőrzésével.",
             "icon": "monitor"
         },
         {
@@ -122,7 +122,7 @@
             "title": "FotoKlikk",
             "url": "https://fotoklikk.net/",
             "display_title": "FotoKlikk",
-            "display_text": "Photography portal.",
+            "display_text": "Photography community platform. Migration from WordPress to Laravel 12, preserving legacy data and URLs.",
             "icon": "monitor"
         },
         {

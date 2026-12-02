@@ -192,8 +192,8 @@ class PortfolioSeoTest extends TestCase
             $steps = $xpath->query('//ol[@id="eletut"]/li');
             $this->assertSame(8, $steps->length);
             $roles = $lang === 'hu'
-                ? ['Rendszergazda', 'Szabadúszó webfejlesztő', 'Gyártástámogató IT / szoftverfejlesztő', 'Szoftverfejlesztő', 'Alapító és fejlesztő']
-                : ['Systems administrator', 'Freelance web developer', 'Production support IT / software developer', 'Software developer', 'Founder and developer'];
+                ? ['Rendszergazda', 'Szabadúszó webfejlesztő', 'Gyártástámogató IT / szoftverfejlesztő', 'Medior full-stack fejlesztő', 'Alapító és fejlesztő']
+                : ['Systems administrator', 'Freelance web developer', 'Production support IT / software developer', 'Mid-level full-stack developer', 'Founder and developer'];
             $roleSteps = $xpath->query('//ol[@id="eletut"]/li[contains(@class, "pz-step-role")]');
             $this->assertSame(5, $roleSteps->length);
             foreach (['Hétvezér Iskola', ($lang === 'hu' ? 'Szabadúszás' : 'Freelance'), 'HOYA Vision Care', 'Oxford One', 'SzoftLab'] as $index => $employer) {

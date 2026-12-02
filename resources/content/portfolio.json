@@ -273,9 +273,9 @@
                     {
                         "kind": "role",
                         "icon": "code",
-                        "title": "Szoftverfejlesztő",
+                        "title": "Medior full-stack fejlesztő",
                         "place": "Oxford One Zrt.",
-                        "text": "Laravel-alkalmazásokat és REST API-kat fejlesztek és tesztelek. A FotoKlikk Laravel 12-re költöztetésénél az örökölt adatokkal, URL-ekkel és közösségi funkciókkal dolgozom. A Sziklakórház projektjében kijelzőkkel és fizetési integrációkkal foglalkozom.",
+                        "text": "Laravelben és Pythonban fejlesztek alkalmazásokat és REST API-kat. Fizetési szolgáltatások integrációjával, DevOps-feladatokkal, automatizálással és AI-integrációval foglalkozom.",
                         "layers": [
                             "software"
                         ],
@@ -925,9 +925,9 @@
                     {
                         "kind": "role",
                         "icon": "code",
-                        "title": "Software developer",
+                        "title": "Mid-level full-stack developer",
                         "place": "Oxford One Zrt.",
-                        "text": "I develop and test Laravel applications and REST APIs. On FotoKlikk’s migration to Laravel 12 I work with legacy data, URLs and community features. My work for Hospital in the Rock includes signage and payment integrations.",
+                        "text": "I build applications and REST APIs with Laravel and Python. My work includes payment service integrations, DevOps, automation and AI integration.",
                         "layers": [
                             "software"
                         ],

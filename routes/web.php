@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PortfolioController::class, 'home'])->name('home');
 Route::permanentRedirect('/cv.pdf', '/docs/Papp_Zoltan_CV_HU.pdf');
 Route::permanentRedirect('/docs/Papp Zoltán CW.pdf', '/docs/Papp_Zoltan_CV_HU.pdf');
+Route::permanentRedirect('/docs/Papp Zoltán CV.pdf', '/docs/Papp_Zoltan_CV_HU.pdf');
 Route::get('/skills', [PortfolioController::class, 'skills'])->name('skills');
 Route::get('/statistics', [PortfolioController::class, 'statistics'])->name('statistics');
 Route::post('/statistics/login', [PortfolioController::class, 'authenticateStatistics'])->middleware('throttle:portfolio-statistics-login')->name('statistics.login');

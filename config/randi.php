@@ -9,7 +9,7 @@ return [
         'cinema' => ['🎬', 'Mozi', 'Popcornból nem ígérem, hogy pontosan a felét eszem meg.'],
         'mini_trip' => ['🌿', 'Egy kis kiruccanás', 'Szép hely, közös élmény, nulla teljesítménytúra.'],
         'bowling' => ['🎳', 'Bowling vagy biliárd', 'Egy kis verseny. A szabályokat azért előtte tisztázzuk.'],
-        'surprise' => ['🎁', 'Lepj meg!', 'Én szervezek, neked csak meg kell jelenned.'],
+        'surprise' => ['🎁', 'Meglepetés', 'A programot én szervezem.'],
         'custom' => ['💡', 'Van jobb ötletem', 'Mesélj! A legjobb tervek néha így kezdődnek.'],
     ],
     'time_windows' => [

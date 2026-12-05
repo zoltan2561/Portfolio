@@ -163,13 +163,10 @@
 .randi-card[data-current-step="declined"] .cat-tear {
     display: block;
 }
-.randi-card[data-current-step="joy"] .cat-eyes-shy,
 .randi-card[data-current-step="success"] .cat-eyes-shy {
     display: none;
 }
-.randi-card[data-current-step="joy"] .cat-eyes-happy,
 .randi-card[data-current-step="success"] .cat-eyes-happy,
-.randi-card[data-current-step="joy"] .cat-spark,
 .randi-card[data-current-step="success"] .cat-spark {
     display: block;
 }
@@ -656,6 +653,35 @@
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+    #randi-app[data-current-step="invite"] .card-stamp {
+        animation: stamp-arrives 0.45s ease-out 0.12s backwards;
+    }
+    [data-step="invite"] .cat-eyes-shy {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: cat-blinks 0.22s ease-in-out 1s;
+    }
+    [data-step="success"] .cat-spark {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spark-appears 0.8s ease-out both;
+    }
+    [data-step="success"] .signature {
+        animation: randi-in 0.5s ease-out 0.18s backwards;
+    }
+}
+@keyframes stamp-arrives {
+    from { opacity: 0; transform: translateY(-5px) rotate(6deg) scale(1.12); }
+}
+@keyframes cat-blinks {
+    50% { transform: scaleY(0.12); }
+}
+@keyframes spark-appears {
+    from { opacity: 0; transform: scale(0.65); }
+    65% { transform: scale(1.08); }
+    to { opacity: 1; transform: scale(1); }
 }
 .randi-app-ready [data-step]:not([hidden]) {
     animation: randi-in 0.24s ease-out;

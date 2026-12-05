@@ -107,7 +107,7 @@ class RandiTest extends TestCase
         $this->assertSame('2026-11-01 12:00:00', $invite->expires_at);
         $this->assertSame(hash('sha256', $matches[1]), $invite->token_hash);
         $this->assertStringNotContainsString($matches[1], json_encode(session()->all()));
-        $this->get('/randi/'.$matches[1])->assertOk()->assertSee('Szia, Anna!')->assertSee('Na jó, most mosolygok. 🥹')->assertDontSee('a telefonomra');
+        $this->get('/randi/'.$matches[1])->assertOk()->assertSee('Szia, Anna!')->assertSee('A program meglepetés')->assertDontSee('a telefonomra');
         $key = session('randi.keys.'.$invite->token_hash.'.key');
         $this->postJson('/randi/'.$matches[1].'/response', $this->accepted($key))->assertOk();
         DB::purge('randi');
@@ -402,14 +402,13 @@ class RandiTest extends TestCase
         $key = $this->key($invite);
         $url = '/randi/'.$invite['token'];
         $this->post($url.'/form', ['action' => 'start'])->assertRedirect($url);
-        $this->get($url)->assertSee('data-initial-step="joy"', false);
+        $this->get($url)->assertSee('data-initial-step="date"', false);
         $this->post($url.'/form', ['action' => 'date'])->assertRedirect();
-        $this->post($url.'/form', ['action' => 'activity', 'date_mode' => 'discuss_later'])->assertRedirect();
-        $this->post($url.'/form', ['action' => 'review', 'activity' => 'custom', 'custom_activity' => 'Kiállítás', 'note' => 'Várlak.'])->assertRedirect();
-        $this->get($url)->assertSee('data-initial-step="review"', false)->assertSee('Kiállítás');
+        $this->post($url.'/form', ['action' => 'review', 'date_mode' => 'discuss_later', 'note' => 'Várlak.'])->assertRedirect();
+        $this->get($url)->assertSee('data-initial-step="review"', false)->assertSee('Meglepetés')->assertDontSee('Program módosítása');
         $this->post($url.'/response', ['decision' => 'accepted', 'submission_key' => $key])->assertRedirect($url);
         $this->get($url)->assertSee('data-initial-step="success"', false)->assertSee('Várlak.');
-        $this->assertDatabaseHas('date_responses', ['activity' => 'custom', 'custom_activity' => 'Kiállítás', 'date_mode' => 'discuss_later'], 'randi');
+        $this->assertDatabaseHas('date_responses', ['activity' => 'surprise', 'custom_activity' => null, 'date_mode' => 'discuss_later'], 'randi');
     }
 
     public function test_storage_failure_and_read_only_database_never_claim_success(): void

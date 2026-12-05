@@ -77,17 +77,15 @@ class RandiController extends Controller
         $identity = $this->identity($token);
         $draft = $request->session()->get('randi.drafts.'.$identity, []);
         switch ($request->input('action')) {
-            case 'start': $draft['step'] = 'joy';
+            case 'invite': $draft['step'] = 'invite';
                 break;
-            case 'date': case 'edit_date': $draft['step'] = 'date';
+            case 'start': case 'date': case 'edit_date': $draft['step'] = 'date';
                 break;
-            case 'activity':
-                $draft = array_merge($draft, $this->validator->date($request->all()), ['step' => 'activity']);
+            case 'activity': case 'review':
+                $input = ['activity' => 'surprise'] + $request->all();
+                $draft = array_merge($this->validator->date($input), $this->validator->activity($input), ['step' => 'review']);
                 break;
-            case 'edit_activity': $draft['step'] = 'activity';
-                break;
-            case 'review':
-                $draft = array_merge($draft, $this->validator->activity($request->all()), ['step' => 'review']);
+            case 'edit_activity': $draft['step'] = 'date';
                 break;
             default: abort(422);
         }

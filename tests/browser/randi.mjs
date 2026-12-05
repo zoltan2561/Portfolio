@@ -72,21 +72,28 @@ async function newAdminPage() {
 async function current(page, step) {
     await page.locator(`#randi-app[data-current-step="${step}"]`).waitFor();
     assert.equal(await page.locator("[data-step]:visible").count(), 1);
+    assert.equal(await page.locator('[data-step="activity"], [name="activity"]:not([type="hidden"]), [name="custom_activity"]').count(), 0);
+    if (step === "date") {
+        const fields = page.locator('[data-step="date"] :is(input, select, textarea)');
+        const names = await fields.evaluateAll(elements => [...new Set(elements.map(el => el.name))]);
+        assert.deepEqual(names.sort(), ["date_mode", "preferred_date", "time_window"]);
+        assert(await page.getByText("A program meglepetés, a szervezést bízd rám.").isVisible());
+    }
+    if (["review", "success"].includes(step)) {
+        assert.match(await page.locator('[data-summary="activity"]:visible').innerText(), /Meglepetés/);
+    }
 }
 
 async function begin(page, link) {
     await page.goto(link);
     await current(page, "invite");
     await page.getByRole("button", { name: "Igen, menjünk" }).click();
-    await current(page, "joy");
-    await page.getByRole("button", { name: "Akkor találjunk" }).click();
     await current(page, "date");
 }
 
 async function discussLater(page) {
     await page.getByLabel("Még egyeztessük", { exact: true }).check();
-    await page.getByRole("button", { name: "Jöhet a program" }).click();
-    await current(page, "activity");
+    await current(page, "date");
 }
 
 async function assertArena(page) {
@@ -235,13 +242,18 @@ try {
     );
 
     await check(
-        "Full personal flow, draft reload/back, radio keys, custom program and SQLite success",
+        "Personal invitation, date draft, surprise program and SQLite success",
         async () => {
             const link = await createInvite("Teljes folyamat");
-            const { context, page } = await newPage();
+            const { context, page } = await newPage({ isMobile: true, hasTouch: true });
             await begin(page, link);
+            await page.screenshot({
+                path: `${output}/date-390.png`,
+                fullPage: true,
+                animations: "disabled",
+            });
             await page.locator("#preferred-date").fill("");
-            await page.getByRole("button", { name: "Jöhet a program" }).click();
+            await page.getByRole("button", { name: "Nézzük a tervet" }).click();
             await page
                 .locator("#error-preferred_date")
                 .filter({ hasText: "Válassz" })
@@ -249,50 +261,18 @@ try {
             await page
                 .getByRole("button", { name: "Szombat", exact: true })
                 .click();
-            await page.getByLabel("Este 19:00–22:00", { exact: true }).check();
+            await page.getByLabel("Az időpontban rugalmas vagyok", { exact: true }).check();
             const date = await page.locator("#preferred-date").inputValue();
-            await page.getByRole("button", { name: "Jöhet a program" }).click();
-            await current(page, "activity");
-            assert.equal(
-                await page.evaluate(
-                    () =>
-                        document.activeElement ===
-                        document.querySelector('[data-step="activity"] h1'),
-                ),
-                true,
-            );
-            await page
-                .locator('[name="activity"][value="coffee_walk"]')
-                .focus();
-            await page.keyboard.press("ArrowDown");
-            assert.equal(
-                await page
-                    .locator('[name="activity"][value="dinner"]')
-                    .isChecked(),
-                true,
-            );
-            await page.locator('[name="activity"][value="custom"]').check();
-            await page.locator("#custom-activity").fill("Egy közös kiállítás");
-            await page.locator("#note").fill("Ezt most már várom.");
             await page.reload();
-            await current(page, "activity");
+            await current(page, "date");
             assert.equal(
-                await page.locator("#note").inputValue(),
-                "Ezt most már várom.",
+                await page.locator("#preferred-date").inputValue(),
+                date,
             );
-            assert.equal(
-                await page.locator("#custom-activity").inputValue(),
-                "Egy közös kiállítás",
-            );
-            await page.screenshot({
-                path: `${output}/activities-390.png`,
-                fullPage: true,
-                animations: "disabled",
-            });
             await page.getByRole("button", { name: "Nézzük a tervet" }).click();
             await current(page, "review");
             await page.goBack();
-            await current(page, "activity");
+            await current(page, "date");
             await page.getByRole("button", { name: "Nézzük a tervet" }).click();
             await page
                 .getByRole("button", { name: "Időpont módosítása" })
@@ -302,10 +282,9 @@ try {
                 await page.locator("#preferred-date").inputValue(),
                 date,
             );
-            await page.getByRole("button", { name: "Jöhet a program" }).click();
             await page.getByRole("button", { name: "Nézzük a tervet" }).click();
             await page
-                .getByRole("button", { name: "Mehet a randiterv" })
+                .getByRole("button", { name: "Mehet így" })
                 .click();
             await current(page, "success");
             assert.equal(await page.evaluate(() => sessionStorage.length), 0);
@@ -319,7 +298,7 @@ try {
             assert(
                 (
                     await page.locator('[data-step="success"]').textContent()
-                ).includes("Egy közös kiállítás"),
+                ).includes("Meglepetés"),
             );
             const foreign = await newPage();
             await foreign.page.goto(link);
@@ -337,7 +316,7 @@ try {
                 .filter({ hasText: "Teljes folyamat" })
                 .first();
             await row.getByText("Válasz és részletek").click();
-            assert((await row.textContent()).includes("Egy közös kiállítás"));
+            assert((await row.textContent()).includes("Meglepetés"));
             await adminPage.screenshot({
                 path: `${output}/admin-desktop.png`,
                 fullPage: true,
@@ -352,15 +331,12 @@ try {
     );
 
     await check(
-        "Discuss later + surprise discards a hidden custom idea; double click is safe",
+        "Discuss later with surprise program; double click is safe",
         async () => {
             const link = await createInvite("Egyeztetés próba");
             const { page } = await newPage();
             await begin(page, link);
             await discussLater(page);
-            await page.locator('[name="activity"][value="custom"]').check();
-            await page.locator("#custom-activity").fill("Ne kerüljön mentésbe");
-            await page.locator('[name="activity"][value="surprise"]').check();
             await page.getByRole("button", { name: "Nézzük a tervet" }).click();
             const outgoing = [];
             page.on("request", (req) => {
@@ -368,7 +344,7 @@ try {
                     outgoing.push(req.postDataJSON());
             });
             await page
-                .getByRole("button", { name: "Mehet a randiterv" })
+                .getByRole("button", { name: "Mehet így" })
                 .evaluate((button) => {
                     button.click();
                     button.click();
@@ -376,6 +352,7 @@ try {
             await current(page, "success");
             assert.equal(outgoing.length, 1);
             assert.equal(outgoing[0].preferred_date, null);
+            assert.equal(outgoing[0].activity, "surprise");
             assert.equal(outgoing[0].custom_activity, null);
         },
     );
@@ -387,11 +364,10 @@ try {
             const { page } = await newPage();
             await begin(page, link);
             await discussLater(page);
-            await page.locator('[name="activity"][value="surprise"]').check();
             await page.getByRole("button", { name: "Nézzük a tervet" }).click();
             await page.route("**/response", (route) => route.abort());
             await page
-                .getByRole("button", { name: "Mehet a randiterv" })
+                .getByRole("button", { name: "Mehet így" })
                 .click();
             await page
                 .getByText(
@@ -401,13 +377,13 @@ try {
             await current(page, "review");
             assert.equal(
                 await page
-                    .getByRole("button", { name: "Mehet a randiterv" })
+                    .getByRole("button", { name: "Mehet így" })
                     .isEnabled(),
                 true,
             );
             await page.unroute("**/response");
             await page
-                .getByRole("button", { name: "Mehet a randiterv" })
+                .getByRole("button", { name: "Mehet így" })
                 .click();
             await current(page, "success");
         },
@@ -417,9 +393,8 @@ try {
         const { page } = await newAdminPage();
         await begin(page, `${base}/randi/demo`);
         await discussLater(page);
-        await page.locator('[name="activity"][value="surprise"]').check();
         await page.getByRole("button", { name: "Nézzük a tervet" }).click();
-        await page.getByRole("button", { name: "Mehet a randiterv" }).click();
+        await page.getByRole("button", { name: "Mehet így" }).click();
         await current(page, "success");
         assert(
             (
@@ -435,21 +410,16 @@ try {
             const { page } = await newPage({ javaScriptEnabled: false });
             await page.goto(link);
             await page.getByRole("button", { name: "Igen, menjünk" }).click();
-            await page.getByRole("button", { name: "Akkor találjunk" }).click();
             await page.getByLabel("Még egyeztessük", { exact: true }).check();
-            await page.getByRole("button", { name: "Jöhet a program" }).click();
-            await page.locator('[name="activity"][value="custom"]').check();
-            await page.locator("#custom-activity").fill("Egy múzeum");
-            await page.locator("#note").fill("JavaScript nélkül is működik.");
             await page.getByRole("button", { name: "Nézzük a tervet" }).click();
             await page
-                .getByRole("button", { name: "Mehet a randiterv" })
+                .getByRole("button", { name: "Mehet így" })
                 .click();
             await page.locator('[data-step="success"]:visible').waitFor();
             assert(
                 (
                     await page.locator('[data-step="success"]').textContent()
-                ).includes("Egy múzeum"),
+                ).includes("Meglepetés"),
             );
             assert.equal(
                 await page.evaluate(
@@ -461,28 +431,22 @@ try {
     );
 
     await check(
-        "Homepage photo, immediate fast rendering, delayed slow preloader, existing routes",
+        "Homepage portrait and immediate content on fast and slow connections, existing routes",
         async () => {
             const { page } = await newPage({
                 viewport: { width: 1280, height: 900 },
             });
             await page.goto(base);
-            assert.equal(await page.locator("#preloader").isVisible(), false);
-            assert.equal(
-                await page
-                    .locator("#preloader")
-                    .textContent()
-                    .then((text) => text.trim()),
-                "",
-            );
+            assert.equal(await page.locator("#preloader").count(), 0);
+            assert(await page.getByRole("heading", { level: 1 }).isVisible());
             assert(
                 (
-                    await page.locator("#rolam picture img").getAttribute("src")
+                    await page.locator('picture img[src$="profile-2026-720.jpg"]').getAttribute("src")
                 ).includes("profile-2026-720.jpg"),
             );
             assert.equal(
                 await page
-                    .locator("#rolam picture img")
+                    .locator('picture img[src$="profile-2026-720.jpg"]')
                     .evaluate((el) => el.complete && el.naturalWidth > 0),
                 true,
             );
@@ -497,7 +461,8 @@ try {
             });
             await page.goto(base, { waitUntil: "domcontentloaded" });
             await page.waitForTimeout(850);
-            assert.equal(await page.locator("#preloader").isVisible(), true);
+            assert.equal(await page.locator("#preloader").count(), 0);
+            assert(await page.getByRole("heading", { level: 1 }).isVisible());
             await page.waitForLoadState("load");
             assert.equal(await page.locator("#preloader").isVisible(), false);
             await page.unroute("**/icons/profile-2026-*");

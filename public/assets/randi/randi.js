@@ -30,9 +30,7 @@
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const steps = [
         "invite",
-        "joy",
         "date",
-        "activity",
         "review",
         "success",
         "declined",
@@ -104,7 +102,7 @@
             if (
                 !stored ||
                 stored.expires < Date.now() ||
-                !steps.slice(0, 5).includes(stored.step)
+                !["invite", "joy", "date", "activity", "review"].includes(stored.step)
             ) {
                 clearDraft();
                 return;
@@ -113,9 +111,6 @@
                 "date_mode",
                 "preferred_date",
                 "time_window",
-                "activity",
-                "custom_activity",
-                "note",
             ]) {
                 const value = stored.data?.[name];
                 if (value !== null && typeof value !== "string") continue;
@@ -127,7 +122,7 @@
                     else el.value = value || "";
                 });
             }
-            step = stored.step;
+            step = ["activity", "joy"].includes(stored.step) ? "date" : stored.step;
         } catch {
             clearDraft();
         }
@@ -197,9 +192,6 @@
         dateFields.querySelectorAll("input").forEach((el) => {
             el.disabled = !specific;
         });
-        const custom = read("activity") === "custom";
-        document.getElementById("custom-activity-field").hidden = !custom;
-        form.elements.namedItem("custom_activity").disabled = !custom;
         const now = budapestNow();
         const date = form.elements.namedItem("preferred_date");
         date.min = now.today;
@@ -262,14 +254,14 @@
             panel.hidden = panel.dataset.step !== step;
         });
         const progress = app.querySelector(".step-indicator");
-        progress.hidden = !["date", "activity", "review"].includes(step);
+        progress.hidden = !["date", "review"].includes(step);
         progress.querySelectorAll("[data-progress]").forEach((el) => {
             if (el.dataset.progress === step)
                 el.setAttribute("aria-current", "step");
             else el.removeAttribute("aria-current");
         });
         updateConditionalFields();
-        if (["review", "success"].includes(step)) summarize();
+        if (step === "review") summarize();
         if (history)
             window.history.pushState(
                 { randi: config.identity, step },
@@ -306,34 +298,13 @@
         return true;
     }
 
-    function validateActivity() {
-        const data = payload();
-        const problems = {};
-        if (!config.activities[data.activity])
-            problems.activity =
-                "Válassz egy programot, vagy írd le a saját ötleted.";
-        if (
-            data.activity === "custom" &&
-            (!data.custom_activity || [...data.custom_activity].length > 200)
-        )
-            problems.custom_activity =
-                "Írd le a saját ötleted legfeljebb 200 karakterben.";
-        if (data.note && [...data.note].length > 280)
-            problems.note = "Az üzenet legfeljebb 280 karakter lehet.";
-        if (Object.keys(problems).length) {
-            setErrors(problems);
-            return false;
-        }
-        return true;
-    }
-
     function celebrate() {
         if (motion.matches) return;
         const container = document.getElementById("confetti");
         for (let i = 0; i < 12; i++) {
             const heart = document.createElement("span");
             heart.className = "confetti-piece";
-            heart.textContent = i % 3 ? "♡" : "✧";
+            heart.textContent = i % 3 ? "✧" : "·";
             heart.style.setProperty(
                 "--x",
                 `${Math.cos((i * Math.PI) / 6) * 110}px`,
@@ -350,7 +321,7 @@
 
     async function send(decision, button) {
         if (sending || terminal()) return;
-        if (decision === "accepted" && (!validateDate() || !validateActivity()))
+        if (decision === "accepted" && !validateDate())
             return;
         clearErrors();
         saveDraft();
@@ -382,12 +353,7 @@
             const body = await result.json();
             if (!result.ok || body.ok !== true) {
                 if (body.errors) {
-                    const dateError = Object.keys(body.errors).some((name) =>
-                        ["date_mode", "preferred_date", "time_window"].includes(
-                            name,
-                        ),
-                    );
-                    show(dateError ? "date" : "activity");
+                    show("date");
                 }
                 setErrors(
                     body.errors || {},
@@ -609,10 +575,9 @@
         if (!next) return;
         clearErrors();
         updateConditionalFields();
-        if (step === "date" && next === "activity" && !validateDate()) return;
-        if (step === "activity" && next === "review" && !validateActivity())
+        if (step === "date" && next === "review" && !validateDate())
             return;
-        const firstYes = step === "invite" && next === "joy";
+        const firstYes = step === "invite" && next === "date";
         show(next);
         if (firstYes) celebrate();
     });
